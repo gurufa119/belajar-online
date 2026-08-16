@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarOnline - Learn More, Gain More</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+        }
+        
+        /* Custom Scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* SPA Page Transition */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Number Animation */
+        .counter {
+            transition: all 0.5s ease-out;
+        }
+
+        /* Hide modal by default */
+        #membershipModal {
+            display: none;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a237e',
+                        accent: '#ff6f00',
+                        darkText: '#1e293b',
+                        // Background Colors based on prompt
+                        bgBeranda: '#F8FAFC',
+                        bgPaud: '#FFF0F6',
+                        bgSd: '#EFF6FF',
+                        bgSmp: '#ECFDF5',
+                        bgSma: '#F5F3FF',
+                        bgSkill: '#FFF7ED',
+                        bgKuliah: '#FDF2F8',
+                        bgGuru: '#ECFEFF',
+                        bgBuku: '#EEF2FF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Promo Header -->
+    <div class="bg-red-600 text-white text-center py-2 px-4 text-sm sm:text-base font-semibold flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4 z-[60] relative">
+        <span>🎉 PROMO AGUSTUS: Membership 1 Tahun Cuma Rp 40.000 (Harga Normal Rp 50.000)!</span>
+        <button onclick="openModal()" class="bg-white text-red-600 px-3 py-1 rounded-full text-xs font-bold hover:bg-gray-100 transition whitespace-nowrap shadow-sm">AMBIL PROMO</button>
+    </div>
+
+    <nav class="bg-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('beranda')">
+                    <span class="font-bold text-2xl tracking-wider">Belajar<span class="text-accent">Online</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-xs opacity-75">Learn More, Gain More</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="navigateTo('beranda')" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Beranda</button>
+                        
+                        <!-- Dropdown Jenjang Sekolah -->
+                        <div class="relative group">
+                            <button class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition inline-flex items-center">
+                                Jenjang Sekolah <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg hidden group-hover:block z-50">
+                                <button onclick="navigateTo('paud')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">PAUD & TK</button>
+                                <button onclick="navigateTo('sd')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">SD Sederajat</button>
+                                <button onclick="navigateTo('smp')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">SMP Sederajat</button>
+                                <button onclick="navigateTo('sma')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">SMA Sederajat</button>
+                                <button onclick="navigateTo('kuliah')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Kuliah</button>
+                            </div>
+                        </div>
+
+                        <button onclick="navigateTo('skill')" class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition">Skill</button>
+                        
+                        <!-- Dropdown like menu for others -->
+                        <div class="relative group">
+                            <button class="hover:bg-blue-800 px-3 py-2 rounded-md text-sm font-medium transition inline-flex items-center">
+                                Lainnya <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg hidden group-hover:block z-50">
+                                <button onclick="navigateTo('guru')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Layanan Guru</button>
+                                <button onclick="navigateTo('buku')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Buku Arsip</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-blue-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary border-t border-blue-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigateTo('beranda'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">Beranda</button>
+                
+                <div class="px-3 py-2 text-base font-bold text-blue-200 mt-2">Jenjang Sekolah:</div>
+                <button onclick="navigateTo('paud'); toggleMobileMenu()" class="block w-full text-left pl-6 pr-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">PAUD & TK</button>
+                <button onclick="navigateTo('sd'); toggleMobileMenu()" class="block w-full text-left pl-6 pr-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">SD Sederajat</button>
+                <button onclick="navigateTo('smp'); toggleMobileMenu()" class="block w-full text-left pl-6 pr-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">SMP Sederajat</button>
+                <button onclick="navigateTo('sma'); toggleMobileMenu()" class="block w-full text-left pl-6 pr-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">SMA Sederajat</button>
+                <button onclick="navigateTo('kuliah'); toggleMobileMenu()" class="block w-full text-left pl-6 pr-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">Kuliah</button>
+                
+                <button onclick="navigateTo('skill'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800 mt-2 border-t border-blue-700 pt-3">Skill & Kerja</button>
+                <button onclick="navigateTo('guru'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">Layanan Guru</button>
+                <button onclick="navigateTo('buku'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-800">Buku Arsip</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col relative">
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 1: BERANDA -->
+        <!-- ========================================== -->
+        <section id="page-beranda" class="page-section active bg-bgBeranda flex-grow pb-12">
+            <!-- Hero Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-primary mb-4">Belajar Online Lengkap Untuk Semua Orang</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-2 max-w-3xl mx-auto">Kami menyediakan media belajar online untuk semua jenjang: PAUD, SD, SMP, SMA, Kuliah, dan Skill. Semua bisa diakses dalam satu paket pembelian membership tahunan.</p>
+                <p class="text-md md:text-lg font-semibold text-accent mb-8 italic">"Kami Hadir Sebagai Teman Belajarmu"</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="document.getElementById('grid-jenjang').scrollIntoView({behavior: 'smooth'})" class="bg-white text-primary border border-primary font-semibold py-3 px-6 rounded-lg hover:bg-blue-50 transition shadow-sm">
+                        Pilih Jenjang, Scroll Ke Bawah <i class="fas fa-arrow-down ml-2"></i>
+                    </button>
+                    <button onclick="openModal()" class="bg-accent text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-600 transition shadow-lg transform hover:scale-105">
+                        Gabung Jadi Member <i class="fas fa-user-plus ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Jenjang -->
+            <div id="grid-jenjang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- PAUD -->
+                    <div onclick="navigateTo('paud')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-pink-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">🧒</div>
+                        <h3 class="text-xl font-bold text-center mb-2">PAUD & TK</h3>
+                        <p class="text-gray-600 text-sm text-center">Beragam jenis worksheet anak dan panduan penggunaannya.</p>
+                    </div>
+                    <!-- SD -->
+                    <div onclick="navigateTo('sd')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">📚</div>
+                        <h3 class="text-xl font-bold text-center mb-2">SD Sederajat</h3>
+                        <p class="text-gray-600 text-sm text-center">Belajar materi sekolah dan materi pendukung.</p>
+                    </div>
+                    <!-- SMP -->
+                    <div onclick="navigateTo('smp')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-green-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">📖</div>
+                        <h3 class="text-xl font-bold text-center mb-2">SMP Sederajat</h3>
+                        <p class="text-gray-600 text-sm text-center">Belajar materi sekolah dan materi pendukung.</p>
+                    </div>
+                    <!-- SMA -->
+                    <div onclick="navigateTo('sma')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-purple-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">📕</div>
+                        <h3 class="text-xl font-bold text-center mb-2">SMA Sederajat</h3>
+                        <p class="text-gray-600 text-sm text-center">Belajar materi sekolah dan materi pendukung.</p>
+                    </div>
+                    <!-- SKILL -->
+                    <div onclick="navigateTo('skill')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-orange-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">💼</div>
+                        <h3 class="text-xl font-bold text-center mb-2">Skill & Kerja</h3>
+                        <p class="text-gray-600 text-sm text-center">Beragam program upgrade skill dan persiapan kerja.</p>
+                    </div>
+                    <!-- KULIAH -->
+                    <div onclick="navigateTo('kuliah')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-rose-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">🎓</div>
+                        <h3 class="text-xl font-bold text-center mb-2">Kuliah</h3>
+                        <p class="text-gray-600 text-sm text-center">Belajar materi kuliah dan materi pendukung.</p>
+                    </div>
+                    <!-- GURU -->
+                    <div onclick="navigateTo('guru')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-cyan-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">👨‍🏫</div>
+                        <h3 class="text-xl font-bold text-center mb-2">Layanan Guru</h3>
+                        <p class="text-gray-600 text-sm text-center">Beragam program layanan untuk guru.</p>
+                    </div>
+                    <!-- BUKU -->
+                    <div onclick="navigateTo('buku')" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-indigo-400 cursor-pointer hover:shadow-xl transition transform hover:-translate-y-1">
+                        <div class="text-4xl mb-4 text-center">📘</div>
+                        <h3 class="text-xl font-bold text-center mb-2">Buku Arsip</h3>
+                        <p class="text-gray-600 text-sm text-center">Buku digital gratis open-public.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik -->
+            <div class="bg-primary text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div class="text-4xl font-bold mb-2"><span id="stat-users" class="counter" data-target="1000">0</span>+</div>
+                            <div class="text-sm uppercase tracking-wide opacity-80">Pengguna Member</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-2"><span id="stat-content" class="counter" data-target="2000">0</span>+</div>
+                            <div class="text-sm uppercase tracking-wide opacity-80">Isi Materi</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-2"><span id="stat-features" class="counter" data-target="30">0</span>+</div>
+                            <div class="text-sm uppercase tracking-wide opacity-80">Layanan Fitur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fitur Unggulan -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-3xl font-bold text-center mb-10">Cocok Untuk Siapa Saja?</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">🧒</div>
+                        <div class="font-bold">PAUD</div>
+                        <div class="text-xs text-gray-500">3-7 Tahun</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">📚</div>
+                        <div class="font-bold">SD</div>
+                        <div class="text-xs text-gray-500">Kelas 1-6</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">📖</div>
+                        <div class="font-bold">SMP</div>
+                        <div class="text-xs text-gray-500">Kelas 7-9</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">📕</div>
+                        <div class="font-bold">SMA</div>
+                        <div class="text-xs text-gray-500">Kelas 10-12</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">💼</div>
+                        <div class="font-bold">SKILL</div>
+                        <div class="text-xs text-gray-500">Semua Usia</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow text-center">
+                        <div class="text-3xl mb-2">🎓</div>
+                        <div class="font-bold">KULIAH</div>
+                        <div class="text-xs text-gray-500">Materi Umum</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Member -->
+            <div class="bg-gray-100 py-16">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-accent text-center">
+                        <h2 class="text-3xl font-bold mb-6 text-primary">Ayo Gabung Jadi Member!</h2>
+                        <ul class="space-y-3 mb-8 text-left max-w-md mx-auto">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i> <span class="text-lg">Bisa Akses Semua Membership 1 Tahun</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i> <span class="text-lg">Promo Agustus: Cuma 40 Ribu</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i> <span class="text-lg">Terlengkap Se-Indonesia 2000+ Konten</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-lg"></i> <span class="text-lg">Cerdaskan Bangsa Visi Misi Kami</span></li>
+                        </ul>
+                        <button onclick="openModal()" class="w-full max-w-md bg-accent text-white font-bold py-4 px-6 rounded-lg hover:bg-orange-600 transition shadow-md text-lg">
+                            Buka Info Pembelian
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 2: PAUD & TK -->
+        <!-- ========================================== -->
+        <section id="page-paud" class="page-section bg-bgPaud flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Jenjang</span>
+                    <h1 class="text-4xl font-bold mt-3 mb-2">PAUD & TK</h1>
+                    <p class="text-gray-600">Pilih Fitur, Scroll Ke Bawah</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Fitur Cards -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">🎮</div>
+                        <div>
+                            <h3 class="font-bold text-lg">GAMES ANAK</h3>
+                            <p class="text-sm text-gray-600 mb-2">Bermain game quiz seru bersama anak.</p>
+                            <button onclick="navigateToSub('paud-games')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">🖍️</div>
+                        <div>
+                            <h3 class="font-bold text-lg">WORKSHEET MEWARNAI</h3>
+                            <p class="text-sm text-gray-600 mb-2">Worksheet siap print untuk diwarnai.</p>
+                            <button onclick="navigateToSub('paud-mewarnai')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">✂️</div>
+                        <div>
+                            <h3 class="font-bold text-lg">WORKSHEET MENGGUNTING</h3>
+                            <p class="text-sm text-gray-600 mb-2">Worksheet siap print untuk belajar menggunting.</p>
+                            <button onclick="navigateToSub('paud-menggunting')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">✏️</div>
+                        <div>
+                            <h3 class="font-bold text-lg">WORKSHEET MENULIS</h3>
+                            <p class="text-sm text-gray-600 mb-2">Worksheet siap print untuk belajar menulis.</p>
+                            <button onclick="navigateToSub('paud-menulis')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">🔢</div>
+                        <div>
+                            <h3 class="font-bold text-lg">WORKSHEET BERHITUNG</h3>
+                            <p class="text-sm text-gray-600 mb-2">Worksheet siap print untuk belajar berhitung.</p>
+                            <button onclick="navigateToSub('paud-berhitung')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100 flex items-start gap-4 hover:shadow-md transition">
+                        <div class="text-3xl bg-pink-50 w-12 h-12 flex items-center justify-center rounded-lg">📖</div>
+                        <div>
+                            <h3 class="font-bold text-lg">BUKU CERITA ANAK</h3>
+                            <p class="text-sm text-gray-600 mb-2">Ebook cerita anak seru.</p>
+                            <button onclick="navigateToSub('paud-buku')" class="bg-pink-100 text-pink-700 px-3 py-1 rounded text-sm font-medium hover:bg-pink-200">Buka Fitur</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUB-HALAMAN PAUD -->
+        <!-- Games Anak -->
+        <section id="sub-paud-games" class="page-section bg-bgPaud flex-grow py-8">
+            <div class="max-w-7xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">🎮 Games Anak</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <!-- Generate placeholder games -->
+                    <script>
+                        const games = ['Complete Sequence', 'Spelling Bee', 'Number Whiz', 'Guess the Country', 'Riddle Games', 'Guess the Animal', 'Guess The Emoji', 'Word Puzzle', 'Kids Number', '123 Puzzle', 'Shape Matching', 'Math Mates'];
+                        games.forEach(game => {
+                            document.write(`
+                                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 text-center hover:shadow-md">
+                                    <div class="w-full h-24 bg-pink-50 rounded mb-3 flex items-center justify-center text-3xl">🧩</div>
+                                    <h4 class="font-bold text-sm mb-3 h-10 overflow-hidden">${game}</h4>
+                                    <button onclick="openModal()" class="w-full bg-accent text-white text-xs py-2 rounded hover:bg-orange-600 transition">Mainkan</button>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worksheet Mewarnai -->
+        <section id="sub-paud-mewarnai" class="page-section bg-bgPaud flex-grow py-8">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">🖍️ Worksheet Mewarnai</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <script>
+                        const mewarnai = ['Buku Mewarnai Hari Ibu', 'Buku Mewarnai Pola', 'Mencari dan Mewarnai Angka', 'Mencari dan Mewarnai Huruf', 'Mewarnai Kupu-kupu', 'Buku Mewarnai Kendaraan'];
+                        mewarnai.forEach(item => {
+                            document.write(`
+                                <div class="bg-white rounded-lg shadow border p-4 flex flex-col items-center">
+                                    <img src="https://placehold.co/200x250/FFE4E6/BE123C?text=PDF" class="rounded mb-4 w-32 h-40 object-cover" alt="cover">
+                                    <h4 class="font-bold text-sm text-center mb-4 flex-grow">${item}</h4>
+                                    <button onclick="openModal()" class="w-full bg-gray-800 text-white text-sm py-2 rounded hover:bg-black transition"><i class="fas fa-download mr-1"></i> Download PDF</button>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other PAUD worksheets placeholder structural replication -->
+        <section id="sub-paud-menggunting" class="page-section bg-bgPaud flex-grow py-8">
+             <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">✂️ Worksheet Menggunting</h2>
+                <ul class="space-y-3 bg-white p-6 rounded-xl shadow-sm">
+                    <li class="flex justify-between items-center border-b pb-2"><span>Latihan Menggunting Tema Cinta</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Latihan Menggunting Beragam Bentuk</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Latihan Menggunting Berwarna</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                </ul>
+            </div>
+        </section>
+        <section id="sub-paud-menulis" class="page-section bg-bgPaud flex-grow py-8">
+             <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">✏️ Worksheet Menulis</h2>
+                <ul class="space-y-3 bg-white p-6 rounded-xl shadow-sm">
+                    <li class="flex justify-between items-center border-b pb-2"><span>Buku Latihan Penelusuran Angka</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Latihan Menulis Huruf Sambung</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Belajar Menulis A-Z [1]</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                </ul>
+            </div>
+        </section>
+        <section id="sub-paud-berhitung" class="page-section bg-bgPaud flex-grow py-8">
+             <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">🔢 Worksheet Berhitung</h2>
+                <ul class="space-y-3 bg-white p-6 rounded-xl shadow-sm">
+                    <li class="flex justify-between items-center border-b pb-2"><span>Matematika untuk Anak Jilid 1-5</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Buku Bermain Angka untuk TK</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                    <li class="flex justify-between items-center border-b pb-2"><span>Latihan Penjumlahan Angka Ratusan</span> <button onclick="openModal()" class="text-primary hover:underline text-sm font-bold">Download</button></li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Buku Cerita Anak -->
+        <section id="sub-paud-buku" class="page-section bg-bgPaud flex-grow py-8">
+            <div class="max-w-7xl mx-auto px-4">
+                <button onclick="navigateTo('paud')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda PAUD
+                </button>
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">📖 Buku Cerita Anak</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                    <script>
+                        const bukuPaud = ['Milo Menaiki Gunung', 'Petualangan Hutan Poppy', 'Teman Robot', 'Gina Si Jerapah', 'Eco Hero', 'Bintang yang Berkilauan', 'Tupai Bijaksana', 'Rumah Baru Jawa', 'Siklus Air', 'Mobil Balon', 'Kaktus yang Keren', 'Sahabat Bawah Laut'];
+                        bukuPaud.forEach(buku => {
+                            document.write(`
+                                <div class="bg-white rounded-lg shadow-sm border p-3 flex flex-col hover:shadow-md">
+                                    <div class="h-32 bg-pink-100 rounded mb-2 flex items-center justify-center text-2xl">📚</div>
+                                    <h4 class="font-bold text-xs text-center mb-2 flex-grow">${buku}</h4>
+                                    <button onclick="openModal()" class="w-full bg-accent text-white text-[10px] py-1 rounded">Baca</button>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 3: SD SEDERAJAT -->
+        <!-- ========================================== -->
+        <section id="page-sd" class="page-section bg-bgSd flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Jenjang</span>
+                    <h1 class="text-4xl font-bold mt-3 mb-2">SD SEDERAJAT</h1>
+                    <p class="text-gray-600">Pilih Fitur, Scroll Ke Bawah</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <!-- Fitur Cards SD -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100 flex items-start gap-4">
+                        <div class="text-3xl bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">📝</div>
+                        <div>
+                            <h3 class="font-bold text-lg">TRYOUT & PERSIAPAN</h3>
+                            <p class="text-sm text-gray-600 mb-2">Persiapan TKA SD.</p>
+                            <button onclick="navigateToSub('sd-tryout')" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100 flex items-start gap-4">
+                        <div class="text-3xl bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">📚</div>
+                        <div>
+                            <h3 class="font-bold text-lg">MATERI BELAJAR</h3>
+                            <p class="text-sm text-gray-600 mb-2">Materi SD lengkap: video, modul, quiz.</p>
+                            <button onclick="openModal()" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100 flex items-start gap-4">
+                        <div class="text-3xl bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">🔬</div>
+                        <div>
+                            <h3 class="font-bold text-lg">LAB PENGETAHUAN</h3>
+                            <p class="text-sm text-gray-600 mb-2">Belajar lewat lab digital seru.</p>
+                            <button onclick="navigateToSub('sd-lab')" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100 flex items-start gap-4">
+                        <div class="text-3xl bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">🏆</div>
+                        <div>
+                            <h3 class="font-bold text-lg">OLIMPIADE OSN/KSN</h3>
+                            <button onclick="navigateToSub('sd-osn')" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-medium mt-1">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100 flex items-start gap-4">
+                        <div class="text-3xl bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">🧠</div>
+                        <div>
+                            <h3 class="font-bold text-lg">KONSELING</h3>
+                            <button onclick="navigateToSub('sd-konseling')" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-medium mt-1">Buka Fitur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mb-4 border-b border-blue-200 pb-2">Tingkatan SD Awal (Belum Bisa Calistung)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div onclick="navigateToSub('paud-games')" class="bg-white p-3 rounded-lg text-center cursor-pointer shadow-sm border border-blue-50 hover:bg-blue-50">
+                        <div class="text-2xl mb-1">🎮</div><div class="font-bold text-sm">GAMES ANAK</div>
+                    </div>
+                    <div onclick="navigateToSub('paud-berhitung')" class="bg-white p-3 rounded-lg text-center cursor-pointer shadow-sm border border-blue-50 hover:bg-blue-50">
+                        <div class="text-2xl mb-1">🔢</div><div class="font-bold text-sm">BERHITUNG</div>
+                    </div>
+                    <div onclick="navigateToSub('paud-menulis')" class="bg-white p-3 rounded-lg text-center cursor-pointer shadow-sm border border-blue-50 hover:bg-blue-50">
+                        <div class="text-2xl mb-1">✏️</div><div class="font-bold text-sm">MENULIS</div>
+                    </div>
+                    <div onclick="navigateToSub('paud-buku')" class="bg-white p-3 rounded-lg text-center cursor-pointer shadow-sm border border-blue-50 hover:bg-blue-50">
+                        <div class="text-2xl mb-1">📖</div><div class="font-bold text-sm">BUKU CERITA</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUB-HALAMAN SD -->
+        <section id="sub-sd-tryout" class="page-section bg-bgSd flex-grow py-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('sd')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda SD
+                </button>
+                <h2 class="text-3xl font-bold mb-6">📝 Tryout Lengkap TKA SD</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500">
+                        <h3 class="text-xl font-bold mb-2">TKA MATEMATIKA</h3>
+                        <button onclick="openModal()" class="mt-4 bg-primary text-white px-4 py-2 rounded shadow">Mulai Tryout</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500">
+                        <h3 class="text-xl font-bold mb-2">TKA B. INDONESIA</h3>
+                        <button onclick="openModal()" class="mt-4 bg-primary text-white px-4 py-2 rounded shadow">Mulai Tryout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sub-sd-lab" class="page-section bg-bgSd flex-grow py-8">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('sd')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda SD
+                </button>
+                <h2 class="text-3xl font-bold mb-6">🔬 Lab Pengetahuan Umum</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg overflow-hidden shadow">
+                        <div class="h-32 bg-blue-200 flex items-center justify-center text-3xl">🌊</div>
+                        <div class="p-4 text-center">
+                            <h4 class="font-bold mb-3">Simulasi Bendungan Listrik</h4>
+                            <button onclick="openModal()" class="w-full bg-accent text-white py-2 rounded">Mulai Simulasi</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg overflow-hidden shadow">
+                        <div class="h-32 bg-green-200 flex items-center justify-center text-3xl">🦁</div>
+                        <div class="p-4 text-center">
+                            <h4 class="font-bold mb-3">Simulasi Rantai Makanan</h4>
+                            <button onclick="openModal()" class="w-full bg-accent text-white py-2 rounded">Mulai Simulasi</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg overflow-hidden shadow">
+                        <div class="h-32 bg-yellow-200 flex items-center justify-center text-3xl">🪐</div>
+                        <div class="p-4 text-center">
+                            <h4 class="font-bold mb-3">Simulasi Tata Surya 3D</h4>
+                            <button onclick="openModal()" class="w-full bg-accent text-white py-2 rounded">Mulai Simulasi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sub-sd-osn" class="page-section bg-bgSd flex-grow py-8">
+             <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('sd')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda SD
+                </button>
+                <h2 class="text-3xl font-bold mb-6">🏆 Olimpiade OSN/KSN SD</h2>
+                <div class="flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded shadow border-l-4 border-blue-500 flex justify-between items-center">
+                        <span class="font-bold">OLIM MATEMATIKA</span> <button onclick="openModal()" class="bg-gray-200 px-4 py-1 rounded hover:bg-gray-300">Lihat Soal</button>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow border-l-4 border-green-500 flex justify-between items-center">
+                        <span class="font-bold">IPA OLIM IPA TERPADU</span> <button onclick="openModal()" class="bg-gray-200 px-4 py-1 rounded hover:bg-gray-300">Lihat Soal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sub-sd-konseling" class="page-section bg-bgSd flex-grow py-8">
+             <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('sd')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda SD
+                </button>
+                <h2 class="text-3xl font-bold mb-6">🧠 Layanan Konseling SD</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-lg shadow-sm border">
+                        <h4 class="font-bold text-lg text-primary">Tes IQ</h4>
+                        <p class="text-sm text-gray-600 mb-4">Kenali standar potensi kognitif anak.</p>
+                        <button onclick="openModal()" class="w-full border border-primary text-primary py-2 rounded hover:bg-primary hover:text-white transition">Ikuti Tes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 4: SMP SEDERAJAT -->
+        <!-- ========================================== -->
+        <section id="page-smp" class="page-section bg-bgSmp flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Jenjang</span>
+                    <h1 class="text-4xl font-bold mt-3 mb-2">SMP SEDERAJAT</h1>
+                    <p class="text-gray-600">Pilih Fitur, Scroll Ke Bawah</p>
+                </div>
+                <!-- Simulating similar grid as SD but mapping to SMP subs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 flex items-start gap-4">
+                        <div class="text-3xl bg-green-50 w-12 h-12 flex items-center justify-center rounded-lg">📚</div>
+                        <div>
+                            <h3 class="font-bold text-lg">MATERI BELAJAR</h3>
+                            <button onclick="navigateToSub('smp-materi')" class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm font-medium mt-2">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 flex items-start gap-4">
+                        <div class="text-3xl bg-green-50 w-12 h-12 flex items-center justify-center rounded-lg">📝</div>
+                        <div>
+                            <h3 class="font-bold text-lg">TRYOUT & PERSIAPAN</h3>
+                            <button onclick="navigateToSub('smp-tryout')" class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm font-medium mt-2">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 flex items-start gap-4">
+                        <div class="text-3xl bg-green-50 w-12 h-12 flex items-center justify-center rounded-lg">📓</div>
+                        <div>
+                            <h3 class="font-bold text-lg">STUDY NOTES</h3>
+                            <button onclick="navigateToSub('smp-notes')" class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm font-medium mt-2">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 flex items-start gap-4">
+                        <div class="text-3xl bg-green-50 w-12 h-12 flex items-center justify-center rounded-lg">🏆</div>
+                        <div>
+                            <h3 class="font-bold text-lg">OLIMPIADE</h3>
+                            <button onclick="navigateToSub('smp-osn')" class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm font-medium mt-2">Buka Fitur</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SUB-HALAMAN SMP -->
+        <section id="sub-smp-materi" class="page-section bg-bgSmp flex-grow py-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('smp')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali Ke: Beranda SMP
+                </button>
+                <h2 class="text-3xl font-bold mb-6">📚 Materi Belajar SMP</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded shadow border-l-4 border-blue-500">
+                        <h3 class="font-bold text-xl">MATEMATIKA</h3>
+                        <p class="text-sm text-gray-500 mb-3">Ada 27 Bab, Lengkap</p>
+                        <button onclick="openModal()" class="bg-primary text-white px-4 py-1 rounded">Mulai Belajar</button>
+                    </div>
+                    <div class="bg-white p-5 rounded shadow border-l-4 border-green-500">
+                        <h3 class="font-bold text-xl">IPA</h3>
+                        <p class="text-sm text-gray-500 mb-3">Ada 27 Bab, Lengkap</p>
+                        <button onclick="openModal()" class="bg-primary text-white px-4 py-1 rounded">Mulai Belajar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="sub-smp-tryout" class="page-section bg-bgSmp flex-grow py-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('smp')" class="mb-6 flex items-center text-gray-600">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6">📝 Tryout SMP</h2>
+                <div class="bg-white p-6 rounded-xl shadow">
+                     <h3 class="text-xl font-bold">TKA SMP</h3>
+                     <p class="mb-4">Tryout persiapan TKA (Tes Kemampuan Akademik).</p>
+                     <button onclick="openModal()" class="bg-accent text-white px-6 py-2 rounded">Akses Tryout</button>
+                </div>
+            </div>
+        </section>
+        <section id="sub-smp-notes" class="page-section bg-bgSmp flex-grow py-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('smp')" class="mb-6 flex items-center text-gray-600">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-6">
+                    Akses Notes hanya untuk Member Pro, silakan membeli paket terlebih dahulu. Murah kok.
+                </div>
+                <h2 class="text-3xl font-bold mb-6">📓 Study Notes Estetik</h2>
+                <ul class="space-y-3">
+                    <li class="bg-white p-4 rounded shadow flex justify-between items-center"><span class="font-bold">Matematika (22 Notes)</span> <button onclick="openModal()" class="text-primary font-bold">Akses</button></li>
+                    <li class="bg-white p-4 rounded shadow flex justify-between items-center"><span class="font-bold">IPA (26 Notes)</span> <button onclick="openModal()" class="text-primary font-bold">Akses</button></li>
+                </ul>
+            </div>
+        </section>
+        <section id="sub-smp-osn" class="page-section bg-bgSmp flex-grow py-8">
+             <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('smp')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6">🏆 Olimpiade SMP</h2>
+                <div class="flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded shadow border-l-4 border-blue-500 flex justify-between items-center">
+                        <span class="font-bold">OLIM MATEMATIKA</span> <button onclick="openModal()" class="bg-gray-200 px-4 py-1 rounded">Lihat Soal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 5: SMA SEDERAJAT -->
+        <!-- ========================================== -->
+        <section id="page-sma" class="page-section bg-bgSma flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Jenjang</span>
+                    <h1 class="text-4xl font-bold mt-3 mb-2">SMA SEDERAJAT</h1>
+                    <p class="text-gray-600">Pilih Fitur, Scroll Ke Bawah</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-100">
+                        <div class="text-3xl mb-2">📚</div>
+                        <h3 class="font-bold">MATERI BELAJAR</h3>
+                        <button onclick="navigateToSub('sma-materi')" class="w-full bg-purple-100 text-purple-700 px-3 py-2 mt-3 rounded text-sm font-medium">Buka Fitur</button>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-100">
+                        <div class="text-3xl mb-2">📝</div>
+                        <h3 class="font-bold">TRYOUT & PERSIAPAN</h3>
+                        <button onclick="navigateToSub('sma-tryout')" class="w-full bg-purple-100 text-purple-700 px-3 py-2 mt-3 rounded text-sm font-medium">Buka Fitur</button>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-100">
+                        <div class="text-3xl mb-2">📓</div>
+                        <h3 class="font-bold">STUDY NOTES</h3>
+                        <button onclick="navigateToSub('sma-notes')" class="w-full bg-purple-100 text-purple-700 px-3 py-2 mt-3 rounded text-sm font-medium">Buka Fitur</button>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-100">
+                        <div class="text-3xl mb-2">🏆</div>
+                        <h3 class="font-bold">OLIMPIADE OSN</h3>
+                        <button onclick="navigateToSub('sma-osn')" class="w-full bg-purple-100 text-purple-700 px-3 py-2 mt-3 rounded text-sm font-medium">Buka Fitur</button>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-100">
+                        <div class="text-3xl mb-2">🇬🇧</div>
+                        <h3 class="font-bold">ENGLISH SMA</h3>
+                        <button onclick="navigateToSub('sma-english')" class="w-full bg-purple-100 text-purple-700 px-3 py-2 mt-3 rounded text-sm font-medium">Buka Fitur</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUB-HALAMAN SMA -->
+        <section id="sub-sma-materi" class="page-section bg-bgSma flex-grow py-8">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('sma')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6">📚 Materi Belajar SMA</h2>
+                <div class="flex flex-wrap gap-3">
+                    <script>
+                        const mapelSma = ['MATEMATIKA UMUM', 'MATEMATIKA LANJUT', 'BAHASA INDONESIA', 'FISIKA', 'KIMIA', 'BIOLOGI', 'EKONOMI', 'SOSIOLOGI'];
+                        mapelSma.forEach(m => {
+                            document.write(`<button onclick="openModal()" class="bg-white border border-gray-200 px-4 py-3 rounded-lg shadow-sm hover:bg-purple-50 font-semibold">${m}</button>`);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sub-sma-tryout" class="page-section bg-bgSma flex-grow py-8">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigateTo('sma')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6">📝 Tryout Persiapan SMA</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-xl shadow border-l-4 border-accent">
+                        <h3 class="font-bold text-lg mb-1">UTBK SNBT</h3>
+                        <p class="text-sm text-gray-500 mb-3">Tryout persiapan tes masuk kuliah SNBT.</p>
+                        <button onclick="openModal()" class="bg-primary text-white px-4 py-2 rounded text-sm">Mulai Tryout</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow border-l-4 border-accent">
+                        <h3 class="font-bold text-lg mb-1">KEDINASAN</h3>
+                        <p class="text-sm text-gray-500 mb-3">Tryout persiapan tes masuk kedinasan SKD.</p>
+                        <button onclick="openModal()" class="bg-primary text-white px-4 py-2 rounded text-sm">Mulai Tryout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Placeholders for other SMA subpages -->
+        <section id="sub-sma-notes" class="page-section bg-bgSma flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('sma')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">Notes SMA (Dummy)</h2></div></section>
+        <section id="sub-sma-osn" class="page-section bg-bgSma flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('sma')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">OSN SMA (Dummy)</h2></div></section>
+        <section id="sub-sma-english" class="page-section bg-bgSma flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('sma')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">English SMA (Dummy)</h2></div></section>
+
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 6: SKILL & KERJA -->
+        <!-- ========================================== -->
+        <section id="page-skill" class="page-section bg-bgSkill flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Umum</span>
+                    <h1 class="text-4xl font-bold mt-3 mb-2">SKILL & KERJA</h1>
+                    <p class="text-gray-600">Pilih Fitur, Scroll Ke Bawah</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex items-start gap-4">
+                        <div class="text-3xl bg-orange-50 w-12 h-12 flex items-center justify-center rounded-lg">🎓</div>
+                        <div class="w-full">
+                            <h3 class="font-bold text-lg">KURSUS SKILL BERSERTIFIKAT</h3>
+                            <button onclick="navigateToSub('skill-kursus')" class="w-full bg-orange-100 text-orange-700 px-3 py-2 mt-2 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex items-start gap-4">
+                        <div class="text-3xl bg-orange-50 w-12 h-12 flex items-center justify-center rounded-lg">📘</div>
+                        <div class="w-full">
+                            <h3 class="font-bold text-lg">EBOOK SKILL</h3>
+                            <button onclick="navigateToSub('skill-ebook')" class="w-full bg-orange-100 text-orange-700 px-3 py-2 mt-2 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex items-start gap-4">
+                        <div class="text-3xl bg-orange-50 w-12 h-12 flex items-center justify-center rounded-lg">🏛️</div>
+                        <div class="w-full">
+                            <h3 class="font-bold text-lg">SELEKSI KERJA NASIONAL</h3>
+                            <button onclick="navigateToSub('skill-seleksi')" class="w-full bg-orange-100 text-orange-700 px-3 py-2 mt-2 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex items-start gap-4">
+                        <div class="text-3xl bg-orange-50 w-12 h-12 flex items-center justify-center rounded-lg">💻</div>
+                        <div class="w-full">
+                            <h3 class="font-bold text-lg">SERTIFIKASI OFFICE</h3>
+                            <button onclick="navigateToSub('skill-office')" class="w-full bg-orange-100 text-orange-700 px-3 py-2 mt-2 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex items-start gap-4">
+                        <div class="text-3xl bg-orange-50 w-12 h-12 flex items-center justify-center rounded-lg">🎧</div>
+                        <div class="w-full">
+                            <h3 class="font-bold text-lg">RESUME & AUDIOBOOKS</h3>
+                            <button onclick="navigateToSub('skill-resume')" class="w-full bg-orange-100 text-orange-700 px-3 py-2 mt-2 rounded text-sm font-medium">Buka Fitur</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUB-HALAMAN SKILL -->
+        <section id="sub-skill-kursus" class="page-section bg-bgSkill flex-grow py-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <button onclick="navigateTo('skill')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6">🎓 Kursus Skill Bersertifikat</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <script>
+                        const kursus = [
+                            'Kelas Alight Motion Video Editing', 'Kelas ChatGPT AI Smartphone', 'Kelas Jualan Online Tiktok Shop',
+                            'Kelas Iklan Online Meta Ads', 'Kelas Membuat Website WordPress', 'Kelas Data Science Python'
+                        ];
+                        kursus.forEach(k => {
+                            document.write(`
+                                <div class="bg-white p-5 rounded-xl shadow border border-gray-100">
+                                    <div class="h-32 bg-orange-100 rounded mb-4 flex items-center justify-center text-4xl">💻</div>
+                                    <h3 class="font-bold mb-2 h-12">${k}</h3>
+                                    <button onclick="openModal()" class="w-full bg-primary text-white py-2 rounded">Ikuti Kursus</button>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+        <section id="sub-skill-office" class="page-section bg-bgSkill flex-grow py-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('skill')" class="mb-6 flex items-center text-gray-600 hover:text-primary">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali
+                </button>
+                <h2 class="text-3xl font-bold mb-6 text-primary">💻 Sertifikasi Microsoft Office</h2>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-blue-600">
+                    <h3 class="text-xl font-bold mb-4">Arahan Penting Sebelum Mulai:</h3>
+                    <ol class="list-decimal pl-5 space-y-4 mb-8 text-gray-700">
+                        <li>Nanti ada 3 bab kursus: word, excel, powerpoint. Setiap bab akan diawali dengan video materi kursus untuk memastikan kamu memahami materi sebelum mengikuti tes. Jika kamu tidak menonton video, jangan protes kepada kami jika nantinya nilaimu jelek.</li>
+                        <li>Di setiap bab, akan ada tes pilihan ganda. Baca dulu arahan tesnya sebelum melakukan tes. Tes bisa diulang sebanyak 3X diambil nilai terbesar.</li>
+                        <li>Jika sudah menyelesaikan semua materi dan tes sampai mentok, akan ada tombol Finish Kelas. Dan kamu akan mendapatkan 1 sertifikat kelulusan kursus microsoft office. Tidak bisa mengulang tes jika sudah dapat sertifikat.</li>
+                    </ol>
+                    <div class="text-center border-t pt-6">
+                        <p class="font-semibold mb-4">Siap? Pastikan sudah baca 3 arahan di atas.</p>
+                        <button onclick="openModal()" class="bg-accent text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 shadow-md">Mulai Sertifikasi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Placeholders for other Skill subpages -->
+        <section id="sub-skill-ebook" class="page-section bg-bgSkill flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('skill')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">Ebook Skill (Dummy)</h2></div></section>
+        <section id="sub-skill-seleksi" class="page-section bg-bgSkill flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('skill')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">Seleksi Kerja (Dummy)</h2></div></section>
+        <section id="sub-skill-resume" class="page-section bg-bgSkill flex-grow py-8"><div class="max-w-4xl mx-auto px-4"><button onclick="navigateTo('skill')" class="mb-4"><i class="fas fa-arrow-left"></i> Kembali</button><h2 class="text-2xl font-bold">Resume & Audiobooks (Dummy)</h2></div></section>
+
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 7: KULIAH & LANJUTAN -->
+        <!-- ========================================== -->
+        <section id="page-kuliah" class="page-section bg-bgKuliah flex-grow py-12">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <div class="bg-rose-200 text-rose-900 px-4 py-2 rounded-lg inline-block font-bold mb-6">
+                    COMING SOON, BELUM ADA FITUR DI JENJANG KULIAH
+                </div>
+                <h1 class="text-4xl font-bold mb-2">KULIAH & LANJUTAN</h1>
+                <p class="text-gray-600 mb-10">Pilih Fitur, Scroll Ke Bawah</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 opacity-70">
+                    <!-- Dummy items -->
+                    <div class="bg-white p-4 rounded shadow">📚 Materi Belajar</div>
+                    <div class="bg-white p-4 rounded shadow">📝 Tryout Soal</div>
+                    <div class="bg-white p-4 rounded shadow">🏆 Olimpiade ONMIPA</div>
+                    <div class="bg-white p-4 rounded shadow">🇬🇧 English</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 8: LAYANAN GURU -->
+        <!-- ========================================== -->
+        <section id="page-guru" class="page-section bg-bgGuru flex-grow py-12">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold mb-2 text-cyan-900">LAYANAN GURU</h1>
+                <p class="text-gray-600 mb-10">Pilih Fitur, Scroll Ke Bawah</p>
+                
+                <div class="flex flex-col gap-4 max-w-lg mx-auto text-left">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-cyan-100 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="text-3xl">🎥</div> <div><h3 class="font-bold">REKAMAN WEBINAR</h3></div>
+                        </div>
+                        <button onclick="navigateToSub('guru-webinar')" class="bg-cyan-100 px-3 py-1 rounded text-cyan-800">Buka</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="sub-guru-webinar" class="page-section bg-bgGuru flex-grow py-8">
+             <div class="max-w-4xl mx-auto px-4">
+                <button onclick="navigateTo('guru')" class="mb-6 flex items-center text-gray-600"><i class="fas fa-arrow-left mr-2"></i> Kembali</button>
+                <h2 class="text-3xl font-bold mb-6">🎥 Rekaman Webinar</h2>
+                <div class="bg-white p-4 rounded shadow flex justify-between items-center">
+                    <span class="font-bold">Webinar Canva untuk Guru</span>
+                    <button onclick="openModal()" class="bg-primary text-white px-4 py-1 rounded">Tonton</button>
+                </div>
+             </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 9: BUKU ARSIP -->
+        <!-- ========================================== -->
+        <section id="page-buku" class="page-section bg-bgBuku flex-grow py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold mb-4 text-indigo-900">Baca Buku Gratis Bahasa Indonesia</h1>
+                <p class="text-gray-700 max-w-3xl mx-auto mb-8">Di sini tersedia berbagai pilihan buku digital open public dari beragam kategori dan penulis yang sudah diterjemahkan. Temukan buku yang menarik untuk kamu baca, ya!</p>
+                
+                <!-- Filter bar placeholder -->
+                <div class="flex flex-col md:flex-row justify-center gap-4 mb-10">
+                    <input type="text" placeholder="Cari judul buku atau penulis..." class="px-4 py-2 rounded-lg border border-gray-300 w-full md:w-96 shadow-sm">
+                    <select class="px-4 py-2 rounded-lg border border-gray-300 shadow-sm bg-white">
+                        <option>Semua Kategori</option>
+                        <option>Sastra & Klasik</option>
+                        <option>Filsafat & Pemikiran</option>
+                        <option>Detektif & Misteri</option>
+                    </select>
+                </div>
+
+                <!-- Buku Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-left">
+                    <script>
+                        const arsipBuku = [
+                            { judul: 'Agamemnon', penulis: 'Aeschylus', kat: 'Sastra & Klasik' },
+                            { judul: 'Harga Diri dan Prasangka', penulis: 'Jane Austen', kat: 'Sastra & Klasik' },
+                            { judul: 'Seni Perang', penulis: 'Sun Tzu', kat: 'Filsafat & Pemikiran' },
+                            { judul: 'Sang Penguasa', penulis: 'Niccolò Machiavelli', kat: 'Politik' },
+                            { judul: 'Dracula', penulis: 'Bram Stoker', kat: 'Detektif' },
+                            { judul: 'Republik', penulis: 'Plato', kat: 'Filsafat & Pemikiran' },
+                            { judul: 'Macbeth', penulis: 'William Shakespeare', kat: 'Sastra & Klasik' },
+                            { judul: 'Kekayaan Bangsa-bangsa', penulis: 'Adam Smith', kat: 'Politik' },
+                            { judul: 'Tafsir Mimpi', penulis: 'Sigmund Freud', kat: 'Filsafat' },
+                            { judul: 'Don Quixote', penulis: 'Miguel de Cervantes', kat: 'Petualangan' }
+                        ];
+                        
+                        arsipBuku.forEach(b => {
+                            document.write(`
+                                <div class="bg-white rounded-xl shadow border p-3 flex flex-col hover:shadow-lg transition">
+                                    <div class="h-48 bg-indigo-50 rounded-lg mb-3 flex items-center justify-center">
+                                        <i class="fas fa-book text-4xl text-indigo-300"></i>
+                                    </div>
+                                    <span class="text-[10px] bg-indigo-100 text-indigo-800 px-2 py-1 rounded w-max mb-2">${b.kat}</span>
+                                    <h3 class="font-bold text-sm mb-1 leading-tight flex-grow">${b.judul}</h3>
+                                    <p class="text-xs text-gray-500 mb-3">✍️ ${b.penulis}</p>
+                                    <button onclick="openModal()" class="w-full bg-gray-900 text-white text-xs py-2 rounded">Baca Sekarang</button>
+                                </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <span class="font-bold text-2xl tracking-wider block mb-4">Belajar<span class="text-accent">Online</span></span>
+                    <p class="text-sm opacity-80 mb-4">Platform belajar online lengkap untuk semua jenjang. Kami hadir sebagai teman belajarmu.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm opacity-80">
+                        <li><a href="#" onclick="navigateTo('beranda')" class="hover:text-accent">Beranda</a></li>
+                        <li><a href="#" onclick="openModal()" class="hover:text-accent">Beli Membership</a></li>
+                        <li><a href="#" class="hover:text-accent">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Kontak</h4>
+                    <p class="text-sm opacity-80 mb-2"><i class="fab fa-whatsapp mr-2"></i> 0823-3320-2141</p>
+                    <p class="text-sm opacity-80"><i class="far fa-envelope mr-2"></i> admin@belajaronline.id</p>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 pt-6 text-center text-xs opacity-75">
+                <p>&copy; 2024 BelajarOnline.id - All Rights Reserved. Created by GURU FA.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6282333202141" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 hover:bg-green-600 transition z-50 transform hover:scale-105">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="font-bold text-sm hidden sm:inline-block">ADMIN WA</span>
+    </a>
+
+    <!-- Membership Modal -->
+    <div id="membershipModal" class="fixed inset-0 bg-black bg-opacity-60 z-[100] flex justify-center items-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl transform transition-all">
+            <div class="bg-primary p-4 text-center relative">
+                <h2 class="text-xl font-bold text-white">Gabung Member PRO</h2>
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-gray-300">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">Akses Semua Fitur & Konten</h3>
+                <p class="text-gray-600 text-sm mb-6">Satu akun untuk akses ribuan materi dari PAUD hingga Skill Kerja selama 1 Tahun penuh!</p>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+                    <p class="text-gray-500 line-through text-sm">Harga Normal: Rp 50.000 / Tahun</p>
+                    <p class="text-3xl font-extrabold text-accent my-1">Rp 40.000 <span class="text-sm text-gray-600 font-normal">/ Tahun</span></p>
+                    <p class="text-xs bg-red-100 text-red-600 inline-block px-2 py-1 rounded font-bold mt-2 animate-pulse">Promo Terbatas Bulan Ini!</p>
+                </div>
+                
+                <a href="https://wa.me/6282333202141" target="_blank" class="block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-xl transition shadow-lg flex justify-center items-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i> Beli via WhatsApp
+                </a>
+                <p class="text-xs text-gray-400 mt-4">Proses cepat, langsung aktif.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SPA Routing Logic
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show targeted page
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Sub-page Routing Logic
+        function navigateToSub(subPageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetSubPage = document.getElementById('sub-' + subPageId);
+            if(targetSubPage) {
+                targetSubPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('membershipModal');
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Simple Number Animation for Statistics (Run only once)
+        let animated = false;
+        function animateNumbers() {
+            if(animated) return;
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // ms
+                const increment = target / (duration / 16); // 60fps
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+            animated = true;
+        }
+
+        // Trigger animation when home page loads or is scrolled into view (simplified)
+        setTimeout(animateNumbers, 500); 
+
+    </script>
+</body>
+</html>
